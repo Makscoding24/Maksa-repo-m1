@@ -29,7 +29,7 @@
         align-items: center;
       }
 
-      #Spin-button {
+      #spin-button {
         background-color: #27ae60;
         color: white;
         font-size: 32px;
@@ -39,7 +39,7 @@
         border-radius: 12px;
         cursor: pointer;
       }
-      #Spin-button:hover {
+      #spin-button:hover {
         background-color: #229a54;
         transform: translateY(-4px);
       }
@@ -74,10 +74,48 @@
   <body>
     <h1>Wheel of Fortune</h1>
     <div id="game-area">
-      <button id="Spin-button">Try your luck!</button>
+      <button id="spin-button">Try your luck!</button>
       <div id="result-message">Dummy results</div>
       <div id="stats-display">Dummy stats</div>
       <button id="reset-button">Reset Statistics</button>
     </div>
+
+    <script>
+      const spinButton = document.getElementById("spin-button");
+      const resultMessage = document.getElementById("result-message");
+      const statsDisplay = document.getElementById("stats-display");
+      const resetButton = document.getElementById("reset-button");
+
+      async function fetchGameState() {
+        //alert("GS fetched");
+        //get gs from be
+        gs = 4771;
+        //update fe with gs
+        updateFrontend(gs);
+      }
+
+      function updateFrontend(gs) {
+        //update fe with gs
+        resultMessage.textContent = `Result: ${gs}`;
+        statsDisplay.textContent = `Wins: ${gs} | Losses: ${gs}`;
+      }
+
+      async function spinWheel() {
+        // trigger spin action & get resulting gs
+        gs = 4712;
+        updateFrontend(gs);
+      }
+
+      async function resetStats() {
+        // trigger resset action & get resulting gs
+        gs = 0;
+        updateFrontend(gs);
+      }
+
+      spinButton.addEventListener("click", spinWheel);
+
+      resetButton.addEventListener("click", resetStats);
+      fetchGameState();
+    </script>
   </body>
 </html>
