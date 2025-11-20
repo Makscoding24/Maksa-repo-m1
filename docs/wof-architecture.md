@@ -12,11 +12,28 @@
 
 # 7 Deployment View
 
-# 8 Cross-cutting Concepts
+[Int Deployments] (./diagrams/7.wof-local_env_deployment.puml)
 
-# 9 Architecture Decisions
+# 8 Cross-cutting Concepts {#section-concepts}
 
-# 10 Quality Requirements
+# 9 Architecture Decisions {#section-design-decisions}
+
+Fronten Technology
+
+* Problem Statement 
+Which FE Tech to use for our purposes...?
+
+* Decision Drivers 
+-> most important factors
+
+*Considered Options
+- 01. HTML/CSS Javascript (SInce it )
+Note: considered just one option, because it was prescribed in the constraints
+
+Decisions Outcome: 01 
+# 10 Quality Requirements {#section-quality-scenarios}
+
+[NFRs] (./wof/requirements.md)
 
 # 11 Risks and Technical Debts
 
