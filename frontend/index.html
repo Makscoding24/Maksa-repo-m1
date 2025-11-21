@@ -10,6 +10,7 @@
         font-size: 48px;
         margin-bottom: 24px;
       }
+
       #game-area {
         background-color: aliceblue;
         border: 4px solid blue;
@@ -39,10 +40,12 @@
         border-radius: 12px;
         cursor: pointer;
       }
+
       #spin-button:hover {
         background-color: #229a54;
         transform: translateY(-4px);
       }
+
       #reset-button {
         background-color: #95a5a6;
         color: white;
@@ -53,6 +56,7 @@
         border-radius: 6px;
         cursor: pointer;
       }
+
       #reset-button:hover {
         background-color: #7f8c8d;
         transform: translateY(-4px);
@@ -85,31 +89,56 @@
       const resultMessage = document.getElementById("result-message");
       const statsDisplay = document.getElementById("stats-display");
       const resetButton = document.getElementById("reset-button");
+      const API_URL = `http://localhost:3000/api/wheel`;
 
       async function fetchGameState() {
-        //alert("GS fetched");
-        //get gs from be
-        gs = 4771;
-        //update fe with gs
-        updateFrontend(gs);
+        try {
+          const resp = await fetch(API_URL);
+          const gs = await resp.json();
+          //update fe with gs
+          updateFrontend(gs);
+        } catch (error) {
+          const errMessage = "Could not fetch gs from BE!";
+          resultMessage.textContent = errMsg;
+          statsDisplay.textContent = errMsg;
+        }
       }
 
+      /**
+       * Update FE based on game state returned from BE
+       * @param {GameState { wins: losses: number; lastResult; string; }}
+       * */
+
       function updateFrontend(gs) {
-        //update fe with gs
-        resultMessage.textContent = `Result: ${gs}`;
-        statsDisplay.textContent = `Wins: ${gs} | Losses: ${gs}`;
+        if (gs.lastResult === "Blank") {
+          resultMessage.textContent = "Unlucky, Try again!";
+        } else {
+          resultMessage.textContent = `Well done! You won: ${gs.lastResult}`;
+        }
+        statsDisplay.textContent = `Wins: ${gs.wins} | Losses: ${gs.losses}`;
       }
 
       async function spinWheel() {
-        // trigger spin action & get resulting gs
-        gs = 4712;
-        updateFrontend(gs);
+        try {
+          const resp = await fetch(`${API_URL}/spin`);
+          const gs = await resp.json();
+          updateFrontend(gs);
+        } catch (error) {
+          const errMsg = "Could not spin gs from BE!";
+          resultMessage.textContent = errMsg;
+        }
       }
 
       async function resetStats() {
-        // trigger resset action & get resulting gs
-        gs = 0;
-        updateFrontend(gs);
+        try {
+          statsDisplay.textContent = "";
+          const resp = await fetch(`${API_URL}/reset`);
+          const gs = await resp.json();
+          updateFrontend(gs);
+        } catch (error) {
+          const errMsg = "Could not spin gs from BE!";
+          statsDisplay.textContent = errMsg;
+        }
       }
 
       spinButton.addEventListener("click", spinWheel);
