@@ -132,6 +132,22 @@ Fronten Technology
 
 Decisions Outcome: 01
 
+## Communication between Frontend & Backend
+
+- Problem Statement
+  Which communication protocol to use between FE & BE...?
+  Which communication protocol to use between FE & BE...?
+
+- Decision Drivers
+  -> most important factors
+
+- Considered Options
+
+* O1. REST API
+  Note: considered just one option, because it was prescribed in the constraints
+
+- Decision Outcome: O1
+
 # 10 Quality Requirements {#section-quality-scenarios}
 
 [NFRs] (./wof/requirements.md)
