@@ -93,6 +93,7 @@
 
       async function fetchGameState() {
         try {
+          console.log(`User loading gamestate`);
           const resp = await fetch(API_URL);
           const gs = await resp.json();
           //update fe with gs
@@ -108,10 +109,11 @@
        * Update FE based on game state returned from BE
        * @param {GameState { wins: losses: number; lastResult; string; }}
        * */
-
       function updateFrontend(gs) {
-        if (gs.lastResult === "Blank") {
-          resultMessage.textContent = "Unlucky, Try again!";
+        if (gs.lastResult === "null") {
+          resultMessage.textContent = "Try the first time!";
+        } else if (gs.lastResults === "Blank") {
+          resutMessage.textContent = `Unlucky, try again!`;
         } else {
           resultMessage.textContent = `Well done! You won: ${gs.lastResult}`;
         }
@@ -120,7 +122,8 @@
 
       async function spinWheel() {
         try {
-          const resp = await fetch(`${API_URL}/spin`);
+          console.log(`User spinning the wheel`);
+          const resp = await fetch(`${API_URL}/spin`, { method: "POST" });
           const gs = await resp.json();
           updateFrontend(gs);
         } catch (error) {
@@ -131,8 +134,9 @@
 
       async function resetStats() {
         try {
+          console.log(`User resetting gamestate`);
           statsDisplay.textContent = "";
-          const resp = await fetch(`${API_URL}/reset`);
+          const resp = await fetch(`${API_URL}/reset`, { method: "POST" });
           const gs = await resp.json();
           updateFrontend(gs);
         } catch (error) {

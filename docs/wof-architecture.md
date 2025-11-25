@@ -136,7 +136,6 @@ Decisions Outcome: 01
 
 - Problem Statement
   Which communication protocol to use between FE & BE...?
-  Which communication protocol to use between FE & BE...?
 
 - Decision Drivers
   -> most important factors
@@ -144,6 +143,21 @@ Decisions Outcome: 01
 - Considered Options
 
 * O1. REST API
+  Note: considered just one option, because it was prescribed in the constraints
+
+- Decision Outcome: O1
+
+## Backend Technology
+
+- Problem Statement
+  Which BE Tech to use for our purposes...?
+
+- Decision Drivers
+  -> most important factors
+
+- Considered Options
+
+* O1. Node.Js/Express
   Note: considered just one option, because it was prescribed in the constraints
 
 - Decision Outcome: O1
