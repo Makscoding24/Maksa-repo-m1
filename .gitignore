@@ -4,3 +4,7 @@ node_modules/
 *.log
 
 lucky_wheel_state.json
+
+*.env
+
+*.tmp 

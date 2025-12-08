@@ -89,7 +89,7 @@
       const resultMessage = document.getElementById("result-message");
       const statsDisplay = document.getElementById("stats-display");
       const resetButton = document.getElementById("reset-button");
-      const API_URL = `http://localhost:3000/api/wheel`;
+      const API_URL = "/api";
 
       async function fetchGameState() {
         try {
@@ -127,7 +127,7 @@
           const gs = await resp.json();
           updateFrontend(gs);
         } catch (error) {
-          const errMsg = "Could not spin gs from BE!";
+          const errMsg = "Could not spin gs with BE!";
           resultMessage.textContent = errMsg;
         }
       }
@@ -140,7 +140,7 @@
           const gs = await resp.json();
           updateFrontend(gs);
         } catch (error) {
-          const errMsg = "Could not spin gs from BE!";
+          const errMsg = "Could not reset gs with BE!";
           statsDisplay.textContent = errMsg;
         }
       }
